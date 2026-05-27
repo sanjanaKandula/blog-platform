@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Blog Platform with Comments</title>
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:Arial, sans-serif;
+    }
+
+    body{
+      background:#f1f5f9;
+    }
+
+    /* NAVBAR */
+
+    nav{
+      background:#0f172a;
+      color:white;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:20px 50px;
+      flex-wrap:wrap;
+    }
+
+    nav h1{
+      color:#38bdf8;
+    }
+
+    nav ul{
+      display:flex;
+      list-style:none;
+      gap:20px;
+    }
+
+    nav ul li{
+      cursor:pointer;
+    }
+
+    /* HERO */
+
+    .hero{
+      height:300px;
+      background:url('https://images.unsplash.com/photo-1499750310107-5fef28a66643?q=80&w=1200') center/cover;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      color:white;
+      text-align:center;
+    }
+
+    .hero h2{
+      font-size:50px;
+      background:rgba(0,0,0,0.5);
+      padding:20px;
+      border-radius:10px;
+    }
+
+    /* CONTAINER */
+
+    .container{
+      padding:50px;
+    }
+
+    .title{
+      text-align:center;
+      margin-bottom:40px;
+      color:#0f172a;
+      font-size:40px;
+    }
+
+    /* BLOG FORM */
+
+    .blog-form{
+      background:white;
+      padding:30px;
+      border-radius:12px;
+      box-shadow:0 5px 10px rgba(0,0,0,0.1);
+      margin-bottom:40px;
+    }
+
+    .blog-form input,
+    .blog-form textarea{
+      width:100%;
+      padding:15px;
+      margin-bottom:20px;
+      border:1px solid #ddd;
+      border-radius:8px;
+    }
+
+    .blog-form textarea{
+      height:150px;
+      resize:none;
+    }
+
+    button{
+      background:#2563eb;
+      color:white;
+      border:none;
+      padding:12px 20px;
+      border-radius:8px;
+      cursor:pointer;
+      transition:0.3s;
+    }
+
+    button:hover{
+      background:#1d4ed8;
+    }
+
+    /* BLOG POSTS */
+
+    .blogs{
+      display:grid;
+      gap:30px;
+    }
+
+    .blog-card{
+      background:white;
+      padding:30px;
+      border-radius:12px;
+      box-shadow:0 5px 10px rgba(0,0,0,0.1);
+    }
+
+    .blog-card h2{
+      margin-bottom:15px;
+      color:#0f172a;
+    }
+
+    .blog-card p{
+      margin-bottom:20px;
+      line-height:1.7;
+      color:#334155;
+    }
+
+    .actions{
+      display:flex;
+      gap:10px;
+      margin-bottom:20px;
+      flex-wrap:wrap;
+    }
+
+    .delete-btn{
+      background:#ef4444;
+    }
+
+    .delete-btn:hover{
+      background:#dc2626;
+    }
+
+    /* COMMENTS */
+
+    .comment-box{
+      display:flex;
+      gap:10px;
+      margin-top:15px;
+      flex-wrap:wrap;
+    }
+
+    .comment-box input{
+      flex:1;
+      padding:12px;
+      border:1px solid #ddd;
+      border-radius:8px;
+    }
+
+    .comments{
+      margin-top:20px;
+    }
+
+    .comment{
+      background:#e2e8f0;
+      padding:12px;
+      border-radius:8px;
+      margin-bottom:10px;
+    }
+
+    /* LOGIN */
+
+    .login{
+      margin-top:50px;
+      background:white;
+      padding:30px;
+      border-radius:12px;
+      box-shadow:0 5px 10px rgba(0,0,0,0.1);
+    }
+
+    .login form{
+      display:flex;
+      flex-direction:column;
+      gap:20px;
+      max-width:400px;
+      margin:auto;
+    }
+
+    .login input{
+      padding:15px;
+      border:1px solid #ddd;
+      border-radius:8px;
+    }
+
+    /* FOOTER */
+
+    footer{
+      margin-top:60px;
+      background:#0f172a;
+      color:white;
+      text-align:center;
+      padding:20px;
+    }
+
+    @media(max-width:768px){
+
+      nav{
+        flex-direction:column;
+        gap:15px;
+      }
+
+      .hero h2{
+        font-size:32px;
+      }
+
+      .container{
+        padding:20px;
+      }
+
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+
+  <nav>
+
+    <h1>BlogSphere</h1>
+
+    <ul>
+      <li>Home</li>
+      <li>Blogs</li>
+      <li>Login</li>
+    </ul>
+
+  </nav>
+
+  <!-- HERO -->
+
+  <section class="hero">
+
+    <h2>
+      Share Your Thoughts with the World
+    </h2>
+
+  </section>
+
+  <!-- MAIN CONTAINER -->
+
+  <section class="container">
+
+    <h2 class="title">Create Blog Post</h2>
+
+    <!-- BLOG FORM -->
+
+    <div class="blog-form">
+
+      <input
+        type="text"
+        id="title"
+        placeholder="Enter Blog Title"
+      >
+
+      <textarea
+        id="content"
+        placeholder="Write your blog content..."
+      ></textarea>
+
+      <button onclick="addBlog()">
+        Publish Blog
+      </button>
+
+    </div>
+
+    <!-- BLOG POSTS -->
+
+    <div class="blogs" id="blogs"></div>
+
+    <!-- LOGIN -->
+
+    <div class="login">
+
+      <h2 class="title">User Login</h2>
+
+      <form>
+
+        <input
+          type="email"
+          placeholder="Enter Email"
+        >
+
+        <input
+          type="password"
+          placeholder="Enter Password"
+        >
+
+        <button type="submit">
+          Login
+        </button>
+
+      </form>
+
+    </div>
+
+  </section>
+
+  <!-- FOOTER -->
+
+  <footer>
+
+    <p>
+      © 2026 BlogSphere Platform
+    </p>
+
+  </footer>
+
+  <script>
+
+    let blogs = [];
+
+    // ADD BLOG
+
+    function addBlog(){
+
+      const title =
+        document.getElementById("title").value;
+
+      const content =
+        document.getElementById("content").value;
+
+      if(title === "" || content === ""){
+
+        alert("Please fill all fields");
+
+        return;
+
+      }
+
+      const blog = {
+
+        id: Date.now(),
+
+        title,
+
+        content,
+
+        comments: []
+
+      };
+
+      blogs.unshift(blog);
+
+      renderBlogs();
+
+      document.getElementById("title").value = "";
+
+      document.getElementById("content").value = "";
+
+    }
+
+    // RENDER BLOGS
+
+    function renderBlogs(){
+
+      const blogContainer =
+        document.getElementById("blogs");
+
+      blogContainer.innerHTML = "";
+
+      blogs.forEach(blog => {
+
+        let commentsHTML = "";
+
+        blog.comments.forEach(comment => {
+
+          commentsHTML += `
+
+            <div class="comment">
+
+              ${comment}
+
+            </div>
+
+          `;
+
+        });
+
+        blogContainer.innerHTML += `
+
+          <div class="blog-card">
+
+            <h2>${blog.title}</h2>
+
+            <p>${blog.content}</p>
+
+            <div class="actions">
+
+              <button onclick="editBlog(${blog.id})">
+                Edit
+              </button>
+
+              <button
+                class="delete-btn"
+                onclick="deleteBlog(${blog.id})"
+              >
+                Delete
+              </button>
+
+            </div>
+
+            <div class="comment-box">
+
+              <input
+                type="text"
+                id="comment-${blog.id}"
+                placeholder="Write a comment..."
+              >
+
+              <button onclick="addComment(${blog.id})">
+                Comment
+              </button>
+
+            </div>
+
+            <div class="comments">
+
+              ${commentsHTML}
+
+            </div>
+
+          </div>
+
+        `;
+
+      });
+
+    }
+
+    // DELETE BLOG
+
+    function deleteBlog(id){
+
+      blogs =
+        blogs.filter(blog => blog.id !== id);
+
+      renderBlogs();
+
+    }
+
+    // EDIT BLOG
+
+    function editBlog(id){
+
+      const blog =
+        blogs.find(blog => blog.id === id);
+
+      const newTitle =
+        prompt("Edit Title", blog.title);
+
+      const newContent =
+        prompt("Edit Content", blog.content);
+
+      if(newTitle && newContent){
+
+        blog.title = newTitle;
+
+        blog.content = newContent;
+
+        renderBlogs();
+
+      }
+
+    }
+
+    // ADD COMMENT
+
+    function addComment(id){
+
+      const input =
+        document.getElementById(`comment-${id}`);
+
+      const comment =
+        input.value;
+
+      if(comment === "") return;
+
+      const blog =
+        blogs.find(blog => blog.id === id);
+
+      blog.comments.push(comment);
+
+      input.value = "";
+
+      renderBlogs();
+
+    }
+
+  </script>
+
+</body>
+
+</html>
